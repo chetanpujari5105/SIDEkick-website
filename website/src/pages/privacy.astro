@@ -37,7 +37,7 @@ const toc = [
     <h2 id="apps">The apps: what moves between your devices</h2>
     <p>When you turn a feature on, Sidekick moves that feature’s data between your phone and your Mac only: notifications, text messages, call events, contacts you look up, clipboard text, files and photos you choose, the list of apps you can open, battery and network status, and your phone’s screen while you mirror it.</p>
     <p>It travels over an encrypted connection (TLS 1.3) whose keys are pinned when you scan the pairing code; after that, each side refuses a device presenting a different key. The phone listens on your local network and the Mac connects to it. There’s no relay, so nothing is reachable from outside that network through Sidekick.</p>
-    <p>The QR scanner reads the code on the phone itself. The beta access token is checked on the Mac and sent nowhere.</p>
+    <p>The QR scanner reads the code on the phone itself. The Mac app (2.0.2 and later) needs no token or account; test builds before 2.0.2 checked a beta access token on the Mac and sent it nowhere.</p>
 
     <h2 id="stored">What’s stored, and where</h2>
     <h3>On your Mac</h3>
@@ -45,7 +45,7 @@ const toc = [
       <li>Files you copy to it, in <code>~/Downloads/Sidekick</code> or the folder you choose.</li>
       <li>An Activity history — event types, times, file names, and call events with the contact’s name but never the number — kept to the latest 2,000 events.</li>
       <li>Diagnostic logs of connection states, counts and file names, with no message, clipboard or file content; about 1 MB at most.</li>
-      <li>Your settings, the pairing record, your beta token and the last time Sidekick saw the Mac’s clock (used only to notice a clock set backwards).</li>
+      <li>Your settings, the pairing record (and, if you used a test build before 2.0.2, the beta token it asked for) and the last time Sidekick saw the Mac’s clock (used only to notice a clock set backwards).</li>
       <li>This Mac’s private key, sealed in your login Keychain.</li>
     </ul>
     <h3>On your phone</h3>
@@ -89,7 +89,7 @@ const toc = [
     <p>If you report a problem, your message and anything you attach (such as screenshots or logs) are used to fix it. Logs are designed to contain no message text, clipboard text or phone numbers, but please look through anything before you send it.</p>
 
     <h2 id="licensing">Licensing and payments</h2>
-    <p>The beta uses offline tokens checked on your Mac. How Sidekick will be licensed or sold after the beta hasn’t been decided. If a future version needs any online check or payment provider, it will be described here — including exactly what is sent — before that version is released.</p>
+    <p>The Mac app is free and checks no token or licence. How Sidekick will be licensed or sold after the beta hasn’t been decided. If a future version needs any online check or payment provider, it will be described here — including exactly what is sent — before that version is released.</p>
 
     <h2 id="publisher">Who publishes Sidekick</h2>
     <p>Publisher name, postal address and contact: <em>not yet published</em>. Effective date: <em>not yet set</em>. These will appear here before this page becomes the formal policy.</p>

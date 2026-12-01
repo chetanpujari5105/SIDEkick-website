@@ -18,7 +18,7 @@ export const faq: Faq[] = [
   {
     q: 'How do I get beta access?',
     a: playTesting
-      ? 'The beta is invite-only and small. Request access with the Google account you use on your Android phone. If there’s a place, we add that account to the Sidekick test on Google Play and send you the Mac app, a setup guide and a personal access token that runs for 45 days from the date it’s issued.'
-      : 'The beta is invite-only and small. Request access and, if there’s a place, you’ll get both apps, a setup guide and a personal access token that runs for 45 days from the date it’s issued.',
+      ? 'The Mac app is a free download from the download page, with no token or account. The Android app is a Google Play test: ask for a place with the Get Sidekick form on sidekickapp.in, using the Google account on your phone, and we add that account and email you the opt-in link.'
+      : 'Request access and, if there’s a place, you’ll get both apps and a setup guide. Neither asks for a token or account.',
   },
 ];

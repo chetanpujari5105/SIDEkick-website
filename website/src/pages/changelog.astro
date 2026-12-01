@@ -4,7 +4,7 @@ import PageHeader from '../components/PageHeader.astro';
 import { changelog } from '../content/changelog';
 ---
 <BaseLayout title="Changelog" description="Notable changes to Sidekick’s pre-release builds." path="/changelog">
-  <PageHeader eyebrow="Changelog" title="What’s changed." lede="Notable changes in pre-release builds. None of these is a public release; dates are when each change landed in a test build." />
+  <PageHeader eyebrow="Changelog" title="What’s changed." lede="Notable changes in Sidekick builds. Mac 2.0.2 and 2.1.1 are public downloads; earlier entries were test builds, dated when each change landed." />
   <div class="container log">
     <ol class="log__list">
       {changelog.map((c) => (

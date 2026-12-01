@@ -101,9 +101,9 @@ export const site: SiteConfig = {
   // asks for no access token. The Android app is still a Google Play test — /download says so,
   // because the Mac half alone does nothing.
   releaseMode: 'public',
-  betaAccessDuration: { days: 45 },
+  betaAccessDuration: null,
   betaAccessDescription:
-    'Each tester receives a signed access token by hand. It runs for 45 days from the start date written in the token — normally the day it is issued, not the day you first open the app — and is checked on your Mac without contacting any server.',
+    'The Mac app is free and needs no token or account. The Android app is a Google Play test: ask for a place with the Get Sidekick form on sidekickapp.in and we add your Google account.',
   supportEmail: clean(env.PUBLIC_SUPPORT_EMAIL),
   betaFormEndpoint: endpoint,
   betaFormDestination: destination,

@@ -1,8 +1,22 @@
 /**
- * Public changelog. Dates are those recorded in the project's release documents for internal builds;
- * none of these is a public release. Internal defect numbers, paths and debugging detail are omitted.
+ * Public changelog. Dates are those recorded in the project’s release documents. Mac 2.0.2 and 2.1.1 are
+ * public downloads; the earlier entries were internal builds. Internal defect numbers, paths and debugging detail are omitted.
  */
 export const changelog = [
+  {
+    date: '2026-12-01',
+    title: 'Mac build 2.1.1: free public build',
+    items: [
+      'A free public build with no access token.',
+      'A simpler menu bar: your phone’s name, Stop Mirroring and Clipboard Sync.',
+      'A link-health status pill and guided reconnect when the phone can’t be reached.',
+      'Send progress with speed and time left, and a Transfers list with cancel, reorder and pause.',
+      'A full-window photo viewer, multi-select with Save to Mac, and dragging several files to Finder.',
+      'Clipboard search, recording the mirror to a file, and notifications grouped by app.',
+      'An interrupted file copy of up to 64 MB resumes instead of starting again.',
+      'Available from the download page. It isn’t notarized by Apple yet, so macOS warns before opening it; the page shows the steps.',
+    ],
+  },
   {
     date: '2026-11-11',
     title: 'Mac build 2.0.2: no access token',
