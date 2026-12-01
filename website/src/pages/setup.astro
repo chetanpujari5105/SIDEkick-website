@@ -21,7 +21,7 @@ const toc = [
   <DocLayout toc={toc}>
     <Notice tone="warning" title="This is a test build">
       {playTesting ? (
-        <p>The Mac app isn’t notarized by Apple yet, so macOS warns you before opening it. The Android app installs from Google Play once you’ve joined the test. Never turn off Gatekeeper or System Integrity Protection — nothing here needs it.</p>
+        <p>The Mac app isn’t notarized by Apple yet, so macOS warns you before opening it. The Android app installs from Google Play. Never turn off Gatekeeper or System Integrity Protection — nothing here needs it.</p>
       ) : (
         <p>Neither app is signed by Apple or listed on Google Play yet, so both systems warn you before opening it. Never turn off Gatekeeper or System Integrity Protection — nothing here needs it.</p>
       )}
@@ -32,7 +32,7 @@ const toc = [
       <li>A Mac on {site.minimumRequirements.mac}.</li>
       <li>An Android phone on {site.minimumRequirements.android}.</li>
       <li>Both on the same network — the same Wi-Fi, or the Mac joined to the phone’s hotspot.</li>
-      <li>The Mac app from the <a class="text-link" href="/download">download page</a>, and the Android app from its Google Play test.</li>
+      <li>The Mac app from the <a class="text-link" href="/download">download page</a>, and the Android app from <a class="text-link" href={site.androidStoreHref ?? '/download'}>Google Play</a>.</li>
     </ul>
 
     <h2 id="mac">1. Install on the Mac</h2>
@@ -46,9 +46,8 @@ const toc = [
     <h2 id="phone">2. Install on the phone</h2>
     {playTesting ? (
       <ol>
-        <li>On your phone, open the <strong>test opt-in link</strong> from your invitation, signed in with the same Google account you gave when you asked to join.</li>
-        <li>Tap <strong>Become a tester</strong>, then follow the link to Sidekick in the Play Store and tap <strong>Install</strong>. It can take a little while after you’re added before the app appears.</li>
-        <li>Updates during the beta arrive through the Play Store like any other app. To leave the test, use the same opt-in link.</li>
+        <li>On your phone, open <a class="text-link" href={site.androidStoreHref ?? '/download'}>Sidekick on Google Play</a> and tap <strong>Install</strong>.</li>
+        <li>Updates arrive through the Play Store like any other app.</li>
       </ol>
     ) : (
       <ol>

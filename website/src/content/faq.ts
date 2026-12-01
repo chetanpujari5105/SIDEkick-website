@@ -18,7 +18,7 @@ export const faq: Faq[] = [
   {
     q: 'How do I get beta access?',
     a: playTesting
-      ? 'The Mac app is a free download from the download page, with no token or account. The Android app is a Google Play test: ask for a place with the Get Sidekick form on sidekickapp.in, using the Google account on your phone, and we add that account and email you the opt-in link.'
+      ? 'The Mac app is a free download from the download page, with no token or account. The Android app is on Google Play: use the Get it on Google Play button on the download page.'
       : 'Request access and, if there’s a place, you’ll get both apps and a setup guide. Neither asks for a token or account.',
   },
 ];

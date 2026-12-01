@@ -7,7 +7,7 @@ import { site } from '../config/site';
 const playTesting = site.androidBetaDistribution === 'google-play-testing';
 const expect = [
   playTesting
-    ? { icon: 'mail', title: 'The two apps', text: 'The Mac app is a free download from the download page, with no token or account. The Android app is a Google Play test: if there’s a place, we add your Google account email to it and email you the opt-in link.' }
+    ? { icon: 'mail', title: 'The two apps', text: 'The Mac app is a free download from the download page, with no token or account. The Android app is on Google Play: use the button on the download page.' }
     : { icon: 'mail', title: 'The two apps', text: 'If there’s a place, you’ll get both apps, a one-page setup guide and checksums so you can confirm the files. Neither asks for a token or account.' },
   playTesting
     ? { icon: 'circle-alert', title: 'One warning on the Mac', text: 'The Mac app isn’t notarized by Apple yet, so macOS warns you before opening it. The guide covers the steps. The Android app installs from the Play Store as normal.' }

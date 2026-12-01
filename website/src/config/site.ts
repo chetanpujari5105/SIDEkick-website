@@ -43,6 +43,8 @@ export interface SiteConfig {
   betaDataRetention: string;
   /** How Android testers get the app: a Google Play testing track (by Google account email) or a sideloaded APK. */
   androidBetaDistribution: AndroidBetaDistribution;
+  /** A path on this site that vercel.json redirects to the Google Play listing, or null. */
+  androidStoreHref: string | null;
   publicDownloadLinks: DownloadLink[];
   /**
    * Lets /download render links whose `signed` is false — a beta build that is not notarized.
@@ -103,13 +105,16 @@ export const site: SiteConfig = {
   releaseMode: 'public',
   betaAccessDuration: null,
   betaAccessDescription:
-    'The Mac app is free and needs no token or account. The Android app is a Google Play test: ask for a place with the Get Sidekick form on sidekickapp.in and we add your Google account.',
+    'The Mac app is free and needs no token or account. The Android app is on Google Play.',
   supportEmail: clean(env.PUBLIC_SUPPORT_EMAIL),
   betaFormEndpoint: endpoint,
   betaFormDestination: destination,
   betaDataRetention:
     'Kept until the beta ends, then deleted. Ask to be removed at any time and your row is deleted.',
   androidBetaDistribution: 'google-play-testing',
+  // 2026-12-01, owner decision: link the Google Play listing (vercel.json /get/android). A path, not the
+  // listing URL, because the package id would put the owner's name on every page.
+  androidStoreHref: '/get/android',
   // `href` is a path on this site that vercel.json redirects to the release asset, so no page carries
   // the hosting account's name (tests → "no private data patterns"). The path carries no version, so
   // a link someone saved keeps giving the current build; the asset it points at today:

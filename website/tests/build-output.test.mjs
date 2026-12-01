@@ -70,7 +70,8 @@ test('an un-notarized download says so, and says how to open it', () => {
 test('the download page says the download alone is not enough', () => {
   const text = downloadText();
   assert.match(text, /You also need the Sidekick Android app/);
-  assert.match(text, /Google Play test and not a public listing/);
+  assert.match(text, /from Google Play with the\s+button above/);
+  assert.match(text, /Get it on Google Play/);
   assert.match(text, /Intel Macs aren’t covered/);
   // 2.0.2 removed the token. The page offering that build must not send anyone looking for one.
   assert.match(text, /asks for no access token/);
@@ -79,7 +80,7 @@ test('the download page says the download alone is not enough', () => {
 
 test('every download carries its SHA-256 and resolves through a redirect this site declares', () => {
   const html = downloadPage();
-  const links = [...html.matchAll(/href="(\/get\/[^"]+)"/g)].map((m) => m[1]);
+  const links = [...html.matchAll(/href="(\/get\/[^"]+\.dmg)"/g)].map((m) => m[1]);
   assert.ok(links.length >= 1, 'at least one download link');
   assert.match(html, /\b[0-9a-f]{64}\b/, 'a SHA-256 is shown');
   const { redirects } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
@@ -92,7 +93,7 @@ test('every download carries its SHA-256 and resolves through a redirect this si
   // The link's path carries no version, so every redirect has to serve the build the site says is
   // current — including the versioned path an earlier page handed out.
   const version = read(pages['/']).match(/Build (\d+\.\d+\.\d+) · /)[1];
-  for (const rule of redirects) {
+  for (const rule of redirects.filter((r) => r.source.endsWith('.dmg'))) {
     assert.ok(rule.destination.endsWith(`/v${version}/Sidekick-${version}-arm64.dmg`), `${rule.source} does not serve ${version}`);
   }
   // No page links to the hosting account directly — the privacy test below depends on it.
@@ -167,6 +168,16 @@ test('without an endpoint there is no form at all, only an honest closed state',
     assert.match(html, /Requests aren’t open on this page yet/);
     assert.ok(!/Request received/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), `${route} shows success text`);
   }
+});
+
+test('the Android button resolves through /get/android to the Google Play listing', () => {
+  const html = downloadPage();
+  assert.match(html, /href="\/get\/android"/);
+  const { redirects } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  const rule = redirects.find((r) => r.source === '/get/android');
+  assert.ok(rule, '/get/android has no redirect in vercel.json');
+  assert.match(rule.destination, /^https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.chetan\.connectsuite(&|$)/);
+  assert.equal(rule.permanent, false);
 });
 
 test('privacy page is marked as a draft', () => {
