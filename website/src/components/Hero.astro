@@ -21,6 +21,7 @@ import { primaryCta, statusLabel, site } from '../config/site';
       </p>
       <div class="hero__actions reveal reveal-3">
         <PrimaryButton href={primaryCta.href} size="lg" icon="arrow-right">{primaryCta.label}</PrimaryButton>
+        {site.androidStoreHref && <PrimaryButton href={site.androidStoreHref} variant="secondary" size="lg">Get it on Google Play</PrimaryButton>}
         <PrimaryButton href={site.demoVideo ? '#demo' : '#walkthrough'} variant="secondary" size="lg" data-demo-trigger={site.demoVideo ? '' : undefined}>
           See Sidekick in action
         </PrimaryButton>

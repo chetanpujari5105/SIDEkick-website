@@ -176,8 +176,16 @@ test('the Android button resolves through /get/android to the Google Play listin
   const { redirects } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
   const rule = redirects.find((r) => r.source === '/get/android');
   assert.ok(rule, '/get/android has no redirect in vercel.json');
-  assert.match(rule.destination, /^https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.chetan\.connectsuite(&|$)/);
+  assert.equal(rule.destination, 'https://play.google.com/store/apps/details?id=com.chetan.connectsuite', 'the public listing, no campaign tag');
   assert.equal(rule.permanent, false);
+});
+
+test('the Google Play button sits beside the Mac button, and no page offers the tester list', () => {
+  for (const [path, html] of [['/', read(pages['/'])], ['/download', downloadPage()]]) {
+    assert.match(html, /href="\/get\/android"[^>]*>[\s\S]{0,400}?Get it on Google Play/, `${path}: Google Play button`);
+  }
+  assert.match(downloadPage(), /doesn’t include texts or call history/);
+  for (const f of Object.values(pages)) assert.doesNotMatch(read(f), /tester on Google Play|Google Play test\b|install the test version/, f);
 });
 
 test('privacy page is marked as a draft', () => {

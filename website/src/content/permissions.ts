@@ -44,7 +44,7 @@ export const androidPermissions: PermissionGroup[] = [
     id: 'messages',
     feature: 'Text messages',
     when: 'Asked on the phone the first time you use Messages.',
-    without: 'Messages stays empty with a sentence saying why.',
+    without: 'Messages stays empty with a sentence saying why. Not in the Google Play version.',
     perms: [{ name: 'READ_SMS, RECEIVE_SMS, SEND_SMS', why: 'Showing your text threads and sending the replies you write on the Mac.' }],
   },
   {
@@ -52,7 +52,7 @@ export const androidPermissions: PermissionGroup[] = [
     feature: 'Calls',
     when: 'Asked on the phone the first time you use Calls.',
     without: 'No call events or call controls on the Mac.',
-    perms: [{ name: 'READ_CALL_LOG, READ_PHONE_STATE, CALL_PHONE, ANSWER_PHONE_CALLS', why: 'Incoming-call events, recent calls, dialling and answering or declining from the Mac. Call audio stays on the phone.' }],
+    perms: [{ name: 'READ_CALL_LOG, READ_PHONE_STATE, CALL_PHONE, ANSWER_PHONE_CALLS', why: 'Incoming-call events, recent calls, dialling and answering or declining from the Mac. Call audio stays on the phone. The Google Play version has no recent calls.' }],
   },
   {
     id: 'contacts',

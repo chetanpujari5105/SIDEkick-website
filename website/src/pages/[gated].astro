@@ -25,6 +25,7 @@ const { gated } = Astro.params;
   <BaseLayout title="Download" description="Download Sidekick for Mac and Android." path="/download">
     <PageHeader eyebrow="Download" title="Get Sidekick." lede="You need both apps. Install them, then follow the setup guide to pair." />
     <div class="container" style="padding-block: 3rem 6rem; display: grid; gap: 1.5rem;">
+      <div style="display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; align-items: flex-start;">
       {site.publicDownloadLinks.map((d) => (
         <div>
           <PrimaryButton href={d.href} icon="download">{d.label}</PrimaryButton>
@@ -37,9 +38,10 @@ const { gated } = Astro.params;
       {site.androidStoreHref && (
         <div>
           <PrimaryButton href={site.androidStoreHref} icon="download">Get it on Google Play</PrimaryButton>
-          <p class="muted">Android · {site.minimumRequirements.android}</p>
+          <p class="muted">Android · {site.minimumRequirements.android}<br />The Google Play version doesn’t include texts or call history.</p>
         </div>
       )}
+      </div>
       {offersUnnotarizedDownload && (
         <>
           <Notice tone="warning" title="This is a beta build, and it’s not notarized by Apple">

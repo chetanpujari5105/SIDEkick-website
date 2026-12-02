@@ -18,7 +18,7 @@ export const faq: Faq[] = [
   {
     q: 'How do I get beta access?',
     a: playTesting
-      ? 'The Mac app is a free download from the download page, with no token or account. The Android app is on Google Play: use the Get it on Google Play button on the download page.'
+      ? 'The Mac app is a free download from the download page, with no token or account. The Android app is on Google Play: use the Get it on Google Play button on the download page. The Google Play version doesn’t include texts or call history.'
       : 'Request access and, if there’s a place, you’ll get both apps and a setup guide. Neither asks for a token or account.',
   },
 ];

@@ -12,7 +12,7 @@
     },
     {
       "source": "/get/android",
-      "destination": "https://play.google.com/store/apps/details?id=com.chetan.connectsuite&pcampaignid=web_share",
+      "destination": "https://play.google.com/store/apps/details?id=com.chetan.connectsuite",
       "permanent": false
     }
   ]

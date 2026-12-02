@@ -42,7 +42,7 @@ export const workflows: Workflow[] = [
     body: 'Phone notifications arrive on your Mac. Read them, act on them, and keep your text conversations going from the keyboard you’re typing on.',
     tasks: [
       'Reply to notifications that offer a reply — including chat apps that support it',
-      'Read your text message threads and reply',
+      'Read your text message threads and reply (not in the Google Play version)',
       'Dismiss on the Mac and it’s dismissed on the phone',
     ],
     caveat: {

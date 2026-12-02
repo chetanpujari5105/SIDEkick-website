@@ -1,12 +1,13 @@
 ---
 import PrimaryButton from './PrimaryButton.astro';
-import { primaryCta } from '../config/site';
+import { primaryCta, site } from '../config/site';
 ---
 <section class="final" aria-labelledby="final-title">
   <div class="container final__inner">
     <h2 id="final-title">Leave the phone where it is.</h2>
     <div class="final__actions">
       <PrimaryButton href={primaryCta.href} size="lg" icon="arrow-right">{primaryCta.label}</PrimaryButton>
+      {site.androidStoreHref && <PrimaryButton href={site.androidStoreHref} variant="secondary" size="lg">Get it on Google Play</PrimaryButton>}
       <PrimaryButton href="/setup" variant="ghost" size="lg">Read the setup guide</PrimaryButton>
     </div>
   </div>

@@ -4,7 +4,6 @@ import Icon from './Icon.astro';
 import { site } from '../config/site';
 const endpoint = site.betaFormEndpoint;
 const destination = site.betaFormDestination;
-const playTesting = site.androidBetaDistribution === 'google-play-testing';
 ---
 {!endpoint && (
 <div class="beta-closed" data-beta-closed>
@@ -18,7 +17,7 @@ const playTesting = site.androidBetaDistribution === 'google-play-testing';
   <p class="beta-closed__lead">When requests open, the form will ask for:</p>
   <ol class="beta-closed__list">
     <li><span>Your name</span><span class="muted">so we know who we’re inviting</span></li>
-    <li><span>Your Google account email</span><span class="muted">{playTesting ? 'to add you as a tester on Google Play' : 'to send the invitation'}</span></li>
+    <li><span>Your email</span><span class="muted">so we can reply</span></li>
     <li><span>Your Mac type</span><span class="muted">Apple silicon, Intel, or not sure</span></li>
     <li><span>Your Android phone model and version</span><span class="muted">so testing covers more makers</span></li>
     <li><span>Your country, and what you’d most like Sidekick to do</span><span class="muted">both optional</span></li>
@@ -52,12 +51,10 @@ const playTesting = site.androidBetaDistribution === 'google-play-testing';
     </div>
 
     <div class="field">
-      <label for="bf-email">Google account email</label>
+      <label for="bf-email">Email</label>
       <input id="bf-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="bf-email-hint bf-email-err" />
       <p class="field__hint" id="bf-email-hint">
-        {playTesting
-          ? 'The account signed in to the Play Store on your Android phone — Gmail or Google Workspace. Google Play only lets that account install the test version.'
-          : 'We’ll send the invitation here.'}
+        We’ll reply here.
       </p>
       <p class="field__err" id="bf-email-err" hidden></p>
     </div>
@@ -95,7 +92,7 @@ const playTesting = site.androidBetaDistribution === 'google-play-testing';
     <div class="field">
       <label for="bf-country">Country <span class="field__opt">Optional</span></label>
       <input id="bf-country" name="country" type="text" autocomplete="country-name" maxlength="60" aria-describedby="bf-country-hint" />
-      <p class="field__hint" id="bf-country-hint">{playTesting ? 'Google Play tests are available country by country.' : 'Helps us plan where testers are.'}</p>
+      <p class="field__hint" id="bf-country-hint">Helps us plan where testers are.</p>
     </div>
 
     <div class="field">
@@ -107,7 +104,7 @@ const playTesting = site.androidBetaDistribution === 'google-play-testing';
       <label class="consent" for="bf-consent">
         <input id="bf-consent" name="consent" type="checkbox" value="yes" required aria-describedby="bf-consent-err" />
         <span>
-          Save these details in {destination} and use them to contact me about the beta{playTesting ? ' and to add my email to the Google Play test' : ''}.
+          Save these details in {destination} and use them to contact me about the beta.
           I can ask to be removed at any time. <a class="text-link" href="/privacy#beta-form">Privacy</a>
         </span>
       </label>
@@ -123,7 +120,7 @@ const playTesting = site.androidBetaDistribution === 'google-play-testing';
       <PrimaryButton type="submit" size="lg" icon="arrow-right" data-submit>
         Request beta access
       </PrimaryButton>
-      <p class="field__hint">Nothing is shared with anyone else{playTesting ? ', except your email with Google Play if you’re selected' : ''}.</p>
+      <p class="field__hint">Nothing is shared with anyone else.</p>
     </div>
   </fieldset>
 
