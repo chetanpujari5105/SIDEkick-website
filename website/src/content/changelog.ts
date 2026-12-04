@@ -1,8 +1,18 @@
 /**
- * Public changelog. Dates are those recorded in the project’s release documents. Mac 2.0.2 and 2.1.1 are
+ * Public changelog. Dates are those recorded in the project’s release documents. Mac 2.0.2, 2.1.1 and 2.1.2 are
  * public downloads; the earlier entries were internal builds. Internal defect numbers, paths and debugging detail are omitted.
  */
 export const changelog = [
+  {
+    date: '2026-12-04',
+    title: 'Mac build 2.1.2: pairing when macOS blocks the local network',
+    items: [
+      'macOS now asks for local network access as soon as the pairing code is on screen.',
+      'If the Mac can’t reach the phone, the pairing screen says so, shows where to turn on Local Network access, and lists the other usual causes: same Wi-Fi, VPN off, firewall.',
+      'A Copy diagnostics button saves a short report to send with a problem.',
+      'Available from the download page. It isn’t notarized by Apple yet, so macOS warns before opening it; the page shows the steps.',
+    ],
+  },
   {
     date: '2026-12-01',
     title: 'Mac build 2.1.1: free public build',

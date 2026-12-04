@@ -118,7 +118,7 @@ export const site: SiteConfig = {
   // `href` is a path on this site that vercel.json redirects to the release asset, so no page carries
   // the hosting account's name (tests → "no private data patterns"). The path carries no version, so
   // a link someone saved keeps giving the current build; the asset it points at today:
-  // github.com/…/SIDEkick-website/releases/download/v2.1.1/Sidekick-2.1.1-arm64.dmg
+  // github.com/…/SIDEkick-website/releases/download/v2.1.2/Sidekick-2.1.2-arm64.dmg
   publicDownloadLinks: [
     {
       label: 'Download for Mac (Apple silicon)',
@@ -126,7 +126,7 @@ export const site: SiteConfig = {
       href: '/get/Sidekick-arm64.dmg',
       // Ad-hoc signed, not Developer ID signed and not notarized. See allowUnnotarizedDownloads.
       signed: false,
-      sha256: '607bbc97d707fc23bad06396bfa6e0606bc668bef567e6ba6471af65794bc255',
+      sha256: 'fd9d377c4eb3fd5a56c4f61c77d4aeac3800888fd6d8b25d4f3be503a1efcf35',
       size: '122 MB',
     },
   ],
@@ -137,12 +137,13 @@ export const site: SiteConfig = {
   demoVideo: null,
   approvedScreenshots: [],
   privacyPublicationStatus: 'draft',
-  // 2026-12-01: the Mac build 2.1.1 from the app's release/2.1.1-public line at ab2f1b4 — 2.1.0 rc1's
-  // features with no access token. Apple silicon only, ad-hoc signed and not notarized.
+  // 2026-12-04: the Mac build 2.1.2 from the app's release/2.1.2 line — 2.1.1 plus the pairing fix (its own
+  // executable UUID, the Local Network prompt at pairing, the can't-reach notice, Copy diagnostics). Apple
+  // silicon only, ad-hoc signed and not notarized.
   currentBuild: {
-    version: '2.1.1',
-    date: '2026-12-01',
-    status: 'Free Mac build with no access token: transfers list, photo viewer, multi-select, clipboard search and link health.',
+    version: '2.1.2',
+    date: '2026-12-04',
+    status: 'Free Mac build with no access token. Asks for local network access at pairing, and says what to check when the phone can’t be reached.',
   },
   minimumRequirements: {
     mac: 'macOS 11 Big Sur or later',
