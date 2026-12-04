@@ -126,7 +126,7 @@ export const site: SiteConfig = {
       href: '/get/Sidekick-arm64.dmg',
       // Ad-hoc signed, not Developer ID signed and not notarized. See allowUnnotarizedDownloads.
       signed: false,
-      sha256: 'fd9d377c4eb3fd5a56c4f61c77d4aeac3800888fd6d8b25d4f3be503a1efcf35',
+      sha256: 'f415a59e3eef9f663255d0dd4cc2870c5631ba8173bf9b3f75b59ef96a992477',
       size: '122 MB',
     },
   ],
@@ -138,12 +138,13 @@ export const site: SiteConfig = {
   approvedScreenshots: [],
   privacyPublicationStatus: 'draft',
   // 2026-12-04: the Mac build 2.1.2 from the app's release/2.1.2 line — 2.1.1 plus the pairing fix (its own
-  // executable UUID, the Local Network prompt at pairing, the can't-reach notice, Copy diagnostics). Apple
+  // executable UUID, the Local Network prompt at pairing, the can't-reach notice, Copy diagnostics, the pairing key
+  // in a 0600 file instead of the Keychain). Apple
   // silicon only, ad-hoc signed and not notarized.
   currentBuild: {
     version: '2.1.2',
     date: '2026-12-04',
-    status: 'Free Mac build with no access token. Asks for local network access at pairing, and says what to check when the phone can’t be reached.',
+    status: 'Free Mac build with no access token. Fixes pairing on fresh installs: it pairs on the first scan, with no Keychain password prompt.',
   },
   minimumRequirements: {
     mac: 'macOS 11 Big Sur or later',

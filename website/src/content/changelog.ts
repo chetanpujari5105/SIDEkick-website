@@ -5,9 +5,11 @@
 export const changelog = [
   {
     date: '2026-12-04',
-    title: 'Mac build 2.1.2: pairing when macOS blocks the local network',
+    title: 'Mac build 2.1.2: fixes pairing on fresh installs',
     items: [
+      'A fresh install pairs on the first scan with no Keychain password prompt (tested on a new macOS user account).',
       'macOS now asks for local network access as soon as the pairing code is on screen.',
+      'Updating from 2.1.1 may ask for your Mac password once, to move the pairing key out of the Keychain. Choose Always Allow; choosing Deny keeps your pairing.',
       'If the Mac can’t reach the phone, the pairing screen says so, shows where to turn on Local Network access, and lists the other usual causes: same Wi-Fi, VPN off, firewall.',
       'A Copy diagnostics button saves a short report to send with a problem.',
       'Available from the download page. It isn’t notarized by Apple yet, so macOS warns before opening it; the page shows the steps.',
